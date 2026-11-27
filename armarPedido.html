@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Armar Pedido - Ana: Un Toque de Magia</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="img/logo.png" alt="Logo Ana: Un Toque de Magia">
+            <h1>Ana: Un Toque de Magia</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="catalogo.html">Catálogo</a></li>
+                <li><a href="armarPedido.html">Armar Pedido</a></li>
+                <li><a href="hacerPedido.html">Hacer Pedido</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="personalizar-pedido">
+            <h2>Arma y Cotiza tu Pedido</h2>
+            <p>Personaliza tu compra y verifica si aplicas a nuestras promociones del día.</p>
+
+            <form id="form-cotizador">
+
+                <div class="campo">
+                    <label for="producto">1. Elige un producto:</label>
+                    <select id="producto" onchange="calcularCotizacion()">
+                        <!-- 6 PANES -->
+                        <optgroup label="Panes">
+                            <option value="pan-frances">Pan Francés (S/ 0.40 c/u)</option>
+                            <option value="pan-yema">Pan de Yema (S/ 0.50 c/u)</option>
+                            <option value="pan-ciabatta">Pan Ciabatta (S/ 0.60 c/u)</option>
+                            <option value="pan-integral">Pan Integral (S/ 0.60 c/u)</option>
+                            <option value="pan-caracol">Pan Caracol (S/ 0.70 c/u)</option>
+                            <option value="pan-molde">Pan de Molde Casero (S/ 6.50)</option>
+                        </optgroup>
+
+                        <!-- 6 TORTAS Y QUEQUES -->
+                        <optgroup label="Tortas y Queques">
+                            <option value="torta-chocolate">Torta de Chocolate (S/ 45.00)</option>
+                            <option value="torta-tres-leches">Torta Tres Leches (S/ 48.00)</option>
+                            <option value="torta-selva-negra">Torta Selva Negra (S/ 50.00)</option>
+                            <option value="torta-helada">Torta Helada (S/ 40.00)</option>
+                            <option value="torta-zanahoria">Torta de Zanahoria (S/ 46.00)</option>
+                            <option value="queque-naranja">Queque de Naranja (S/ 22.00)</option>
+                        </optgroup>
+
+                        <!-- 6 POSTRES -->
+                        <optgroup label="Postres">
+                            <option value="alfajor-maicena">Alfajor de Maicena (S/ 2.50)</option>
+                            <option value="pie-limon">Pie de Limón (S/ 6.00)</option>
+                            <option value="empanada-carne">Empanada de Carne (S/ 4.50)</option>
+                            <option value="crema-volteada">Crema Volteada (S/ 5.50)</option>
+                            <option value="pionono-manjar">Pionono de Manjar (S/ 4.00)</option>
+                            <option value="milhojas">Milhojas (S/ 5.00)</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+
+                <!-- 2. ELECCIÓN DE TAMAÑO / PRESENTACIÓN -->
+                <div class="campo">
+                    <label for="tamano">2. Elige tamaño o presentación:</label>
+                    <select id="tamano" onchange="calcularCotizacion()">
+                        <option value="normal">Normal / Unidad estándar (+ S/ 0.00)</option>
+                        <option value="mediano">Mediano / Bolsa especial (+ S/ 5.00)</option>
+                        <option value="familiar">Familiar / Caja de regalo (+ S/ 12.00)</option>
+                    </select>
+                </div>
+
+                <!-- 3. CANTIDAD -->
+                <div class="campo">
+                    <label for="cantidad">3. Cantidad:</label>
+                    <input type="number" id="cantidad" value="1" min="1" max="100" oninput="calcularCotizacion()">
+                </div>
+
+                <!-- 4. COMPLEMENTOS EXTRAS (Checkboxes) -->
+                <div class="campo">
+                    <p>4. Agrega complementos (opcional):</p>
+                    <label>
+                        <input type="checkbox" id="extra-vela" onchange="calcularCotizacion()">
+                        Vela mágica de cumpleaños (+ S/ 3.00)
+                    </label><br>
+                    <label>
+                        <input type="checkbox" id="extra-dedicatoria" onchange="calcularCotizacion()">
+                        Tarjeta con dedicatoria (+ S/ 2.00)
+                    </label><br>
+                    <label>
+                        <input type="checkbox" id="extra-manjar" onchange="calcularCotizacion()">
+                        Porción extra de manjar o mermelada (+ S/ 4.00)
+                    </label>
+                </div>
+
+                <div class="campo">
+                    <label for="codigo">5. Código de descuento (Ej: MAGIA15):</label>
+                    <input type="text" id="codigo" placeholder="Escribe tu código aquí" oninput="calcularCotizacion()">
+                </div>
+
+            </form>
+
+            <div id="resultado-cotizacion" class="caja-resultado">
+                <h3>Resumen de tu Cotización</h3>
+                <!-- Aquí JavaScript escribirá los mensajes de promoción y los precios -->
+                <p id="mensaje-promo" class="texto-promo"></p>
+                <p id="mensaje-error" class="texto-error"></p>
+                <p>Subtotal: <strong id="subtotal">S/ 0.40</strong></p>
+                <p>Descuento aplicado: <strong id="descuento">S/ 0.00</strong></p>
+                <h4>Total a Pagar: <span id="total">S/ 0.40</span></h4>
+
+                <button type="button" onclick="guardarYContinuar()">Continuar a Hacer Pedido</button>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p><strong>Panadería Ana: Un Toque de Magia</strong></p>
+        <p>Dirección: Av. Los Álamos 450 | Teléfono: 999 888 777</p>
+        <p>Horario: Lunes a Domingo de 6:00 a.m. a 9:00 p.m.</p>
+    </footer>
+    <script src="js/armarPedido.js"></script>
+</body>
+</html>

@@ -1,0 +1,320 @@
+/* ==========================================================
+   1. CONFIGURACIÓN GENERAL Y COLORES CÁLIDOS DE PANADERÍA
+   ========================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #fdf8f2; /* Color crema suave tipo harina/vainilla */
+    color: #3e2723; /* Marrón café oscuro para los textos */
+    line-height: 1.6;
+}
+
+/* ==========================================================
+   2. MENÚ FLOTANTE QUE TE SIGUE AL BAJAR (Estilo de tu imagen)
+   ========================================================== */
+header {
+    background-color: #262220; /* Fondo oscuro elegante como en tu ejemplo */
+    color: #ffffff;
+    width: 92%;
+    max-width: 1200px;
+    margin: 15px auto; /* Centrado y separado un poco de arriba */
+    padding: 12px 30px;
+    border-radius: 50px; /* Bordes redondeados estilo píldora */
+    
+    /* ESTO HACE QUE EL MENÚ TE SIGA AL BAJAR LA PÁGINA */
+    position: sticky;
+    top: 15px;
+    z-index: 1000;
+
+    /* Acomoda el logo a la izquierda y los enlaces a la derecha */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+header .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px; /* Espacio entre tu logo y el texto */
+}
+
+header .logo img {
+    width: 45px;
+    height: 45px;
+    object-fit: cover;
+    border-radius: 50%; /* Lo hace redondo; bórralo si tu logo es cuadrado */
+}
+
+header .logo h1 {
+    font-size: 1.3rem;
+    color: #f4d3a1; /* Dorado cálido */
+    letter-spacing: 0.5px;
+}
+
+
+header nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+header nav ul li a {
+    text-decoration: none;
+    color: #d7ccc8;
+    font-weight: 500;
+    padding: 8px 14px;
+    border-radius: 25px;
+    transition: 0.3s;
+}
+
+/* Efecto al pasar el mouse por los enlaces del menú */
+header nav ul li a:hover {
+    color: #ffffff;
+    background-color: #4e342e;
+}
+
+/* El último botón ("Hacer Pedido") destaca como el botón "Contáctanos" de tu imagen */
+header nav ul li:last-child a {
+    background-color: #b09a8b;
+    color: #ffffff;
+    font-weight: bold;
+    padding: 10px 20px;
+}
+
+header nav ul li:last-child a:hover {
+    background-color: #d48c46; /* Tono pan horneado */
+}
+
+/* ==========================================================
+   3. SECCIÓN PRINCIPAL DE INICIO (BANNER CON IMAGEN DE FONDO)
+   ========================================================== */
+.banner-fondo {
+    /* AQUÍ PON TU IMAGEN DE FONDO EN url('../img/tu-imagen.jpg') */
+    background-image: linear-gradient(rgba(38, 34, 32, 0.65), rgba(38, 34, 32, 0.65)), url('../img/fondo-panaderia.jpg');
+    background-size: cover;
+    background-position: center;
+    color: #ffffff;
+    text-align: center;
+    padding: 100px 20px;
+    border-radius: 20px;
+    width: 92%;
+    max-width: 1200px;
+    margin: 20px auto;
+}
+
+.contenido-banner h2 {
+    font-size: 2.3rem;
+    margin-bottom: 15px;
+    color: #f4d3a1;
+}
+
+.contenido-banner p {
+    font-size: 1.1rem;
+    max-width: 650px;
+    margin: 0 auto 25px auto;
+}
+
+/* ==========================================================
+   4. BOTONES GENERALES DEL SITIO
+   ========================================================== */
+.btn-principal, button {
+    display: inline-block;
+    background-color: #c87d32; /* Color caramelo / pan horneado */
+    color: #ffffff;
+    text-decoration: none;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-principal:hover, button:hover {
+    background-color: #a05d1e;
+    transform: scale(1.03);
+}
+
+/* ==========================================================
+   5. SECCIONES Y TARJETAS (Ofertas, Catálogo, Reseñas)
+   ========================================================== */
+main {
+    width: 92%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+section {
+    padding: 40px 0;
+    text-align: center;
+}
+
+section h2 {
+    font-size: 1.8rem;
+    color: #5d4037;
+    margin-bottom: 10px;
+}
+
+/* Contenedor flexible que ordena las tarjetas en fila y baja si no caben */
+.contenedor-tarjetas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 25px;
+}
+
+/* Estilo de cada tarjeta (Ofertas, Categorías, Productos y Reseñas) */
+.tarjeta, .tarjeta-categoria, .tarjeta-producto, .tarjeta-resena {
+    background-color: #ffffff;
+    border: 1px solid #eadbc8;
+    border-radius: 15px;
+    padding: 20px;
+    width: 300px;
+    box-shadow: 0 4px 10px rgba(93, 64, 55, 0.08);
+    transition: 0.3s;
+}
+
+.tarjeta-producto:hover, .tarjeta-categoria:hover {
+    transform: translateY(-5px);
+}
+
+/* Imágenes dentro de las tarjetas */
+.tarjeta img, .tarjeta-categoria img, .tarjeta-producto img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover; /* Recorta la foto sin deformarla */
+    border-radius: 10px;
+    margin-bottom: 15px;
+    background-color: #f3e5d8; /* Color de fondo mientras pones tus fotos */
+}
+
+.tarjeta-categoria a {
+    text-decoration: none;
+    color: #5d4037;
+}
+
+.precio {
+    color: #c87d32;
+    font-size: 1.15rem;
+    margin-top: 10px;
+}
+
+/* Botones de filtro en catalogo.html */
+.botones-filtro {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* ==========================================================
+   6. FORMULARIOS Y CAJAS DE RESULTADOS (Páginas 3 y 4)
+   ========================================================== */
+form, .caja-resultado, .caja-info-previa {
+    background-color: #ffffff;
+    border: 1px solid #eadbc8;
+    border-radius: 15px;
+    padding: 25px;
+    max-width: 600px;
+    margin: 20px auto;
+    text-align: left;
+    box-shadow: 0 4px 10px rgba(93, 64, 55, 0.08);
+}
+
+.campo {
+    margin-bottom: 18px;
+}
+
+.campo label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+    color: #4e342e;
+}
+
+/* Campos de texto, números y listas desplegables */
+input[type="text"], input[type="number"], select, textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbb8a9;
+    border-radius: 8px;
+    font-size: 1rem;
+    background-color: #fffcf9;
+}
+
+/* Mensajes dinámicos de JavaScript */
+.texto-promo {
+    color: #2e7d32; /* Verde para promociones válidas */
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.texto-error {
+    color: #c62828; /* Rojo para errores de validación */
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.caja-resultado h4 {
+    font-size: 1.3rem;
+    color: #c87d32;
+    margin: 15px 0;
+}
+
+/* ==========================================================
+   7. PIE DE PÁGINA (FOOTER)
+   ========================================================== */
+footer {
+    background-color: #262220;
+    color: #d7ccc8;
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 50px;
+    border-top: 4px solid #c87d32;
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+/* ==========================================================
+   8. DISEÑO RESPONSIVE (ADAPTABLE A CELULARES - OBLIGATORIO)
+   ========================================================== */
+@media (max-width: 768px) {
+    /* En celular el menú se apila para que no se corte */
+    header {
+        flex-direction: column;
+        border-radius: 20px;
+        padding: 15px;
+        gap: 10px;
+    }
+
+    header nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    header nav ul li a {
+        font-size: 0.9rem;
+        padding: 6px 10px;
+    }
+
+    .contenido-banner h2 {
+        font-size: 1.7rem;
+    }
+
+    .tarjeta, .tarjeta-categoria, .tarjeta-producto, .tarjeta-resena {
+        width: 100%; /* Ocupan todo el ancho del teléfono */
+    }
+}

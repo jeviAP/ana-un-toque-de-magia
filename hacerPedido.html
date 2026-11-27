@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hacer Pedido - Ana: Un Toque de Magia</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="img/logo.png" alt="Logo Ana: Un Toque de Magia">
+            <h1>Ana: Un Toque de Magia</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="catalogo.html">Catálogo</a></li>
+                <li><a href="armarPedido.html">Armar Pedido</a></li>
+                <li><a href="hacerPedido.html">Hacer Pedido</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="formulario-pedido">
+            <h2>Finalizar tu Pedido</h2>
+            <p>Completa tus datos para confirmar tu compra en <strong>Ana: Un Toque de Magia</strong>.</p>
+
+            <!-- Caja que muestra lo que el usuario armó en la página anterior -->
+            <div class="caja-info-previa">
+                <h4>Detalle seleccionado:</h4>
+                <p id="detalle-guardado">Cargando pedido...</p>
+            </div>
+
+            <form id="form-cliente" onsubmit="procesarPedido(event)">
+
+                <!-- Si el usuario entró directo sin pasar por "Armar Pedido", puede elegir un combo rápido aquí -->
+                <div class="campo" id="selector-rapido" style="display: none;">
+                    <label for="producto-rapido">Elige un producto rápido:</label>
+                    <select id="producto-rapido">
+                        <option value="22.00">Queque Casero de Naranja (S/ 22.00)</option>
+                        <option value="45.00">Torta de Chocolate (S/ 45.00)</option>
+                        <option value="5.00">Combo Desayuno Mágico - 14 panes (S/ 5.00)</option>
+                    </select>
+                </div>
+
+                <!-- Nombre completo -->
+                <div class="campo">
+                    <label for="nombre">Nombre y Apellido (*):</label>
+                    <input type="text" id="nombre" placeholder="Ej: Ana García">
+                </div>
+
+                <!-- Teléfono celular -->
+                <div class="campo">
+                    <label for="telefono">Teléfono / Celular de contacto (*):</label>
+                    <input type="text" id="telefono" placeholder="Ej: 987654321" maxlength="9">
+                </div>
+
+                <!-- Modalidad de entrega -->
+                <div class="campo">
+                    <label for="entrega">Modalidad de entrega (*):</label>
+                    <select id="entrega" onchange="mostrarCampoDireccion()">
+                        <option value="tienda">Recojo en tienda (Gratis)</option>
+                        <option value="delivery">Delivery a domicilio (+ S/ 5.00)</option>
+                    </select>
+                </div>
+
+                <!-- Dirección (Solo se pide si elige Delivery) -->
+                <div class="campo" id="bloque-direccion" style="display: none;">
+                    <label for="direccion">Dirección de entrega (*):</label>
+                    <input type="text" id="direccion" placeholder="Ej: Av. Los Álamos 450, Dpto 201">
+                </div>
+
+                <!-- Método de pago -->
+                <div class="campo">
+                    <label for="pago">Método de pago:</label>
+                    <select id="pago">
+                        <option value="Yape o Plin">Yape o Plin</option>
+                        <option value="Efectivo contra entrega">Efectivo</option>
+                        <option value="Tarjeta">Tarjeta de débito / crédito</option>
+                    </select>
+                </div>
+
+                <!-- Notas adicionales -->
+                <div class="campo">
+                    <label for="notas">Notas adicionales (opcional):</label>
+                    <textarea id="notas" rows="3" placeholder="Ej: Tocar el timbre, dedicatoria especial..."></textarea>
+                </div>
+
+                <!-- CONTENEDOR DE ERRORES DE VALIDACIÓN (Sin usar alert) -->
+                <div id="mensajes-error" class="texto-error"></div>
+
+                <button type="submit">Confirmar Pedido</button>
+            </form>
+
+            <!-- ==========================================================
+                 3. RESUMEN FINAL DE OPERACIÓN (Se muestra al confirmar)
+                 ========================================================== -->
+            <div id="resumen-final" class="caja-resultado" style="display: none;">
+                <h3>✅ ¡Pedido Confirmado con Éxito!</h3>
+                <p>Gracias por comprar en <strong>Ana: Un Toque de Magia</strong>. Aquí tienes tu comprobante:</p>
+                <hr>
+                <div id="contenido-boleta">
+                    <!-- JavaScript escribirá aquí los datos validados y el total final -->
+                </div>
+                <button type="button" onclick="nuevoPedido()">Hacer otro pedido</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p><strong>Panadería Ana: Un Toque de Magia</strong></p>
+        <p>Dirección: Av. Los Álamos 450 | Teléfono: 999 888 777</p>
+        <p>Horario: Lunes a Domingo de 6:00 a.m. a 9:00 p.m.</p>
+    </footer>
+
+    <script src="js/hacerPedido.js"></script>
+</body>
+</html>
